@@ -19,7 +19,7 @@ const Projects = () => {
           <section className="md:px-10 px-2 shadow-sm shadow-blue-200 rounded-md pt-4  w-full sm:w-full box-border">
             <div className="justify-start h-full w-full sm:w-auto flex pl-5 space-x-3 pb-2 box-border">
               <div className="">
-                <Link href="https://quoteme-reinhardt254.vercel.app">
+                <Link href="https://quoteme.vercel.app">
                   <ExternalLink
                     size={24}
                     color="white"
