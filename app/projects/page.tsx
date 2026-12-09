@@ -1,256 +1,205 @@
+import type { Metadata } from "next";
 import Button from "@/components/button";
 import { ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+
+export const metadata: Metadata = {
+  title: "Projects | Reinhardt Lagat",
+  description:
+    "Selected web and mobile projects by Reinhardt Lagat, covering SaaS tools, ecommerce, and full-stack apps.",
+};
+
+type Project = {
+  title: string;
+  image: string;
+  alt: string;
+  live?: string;
+  github?: string;
+  description: string;
+  stack: string[];
+};
+
+const projects: Project[] = [
+  {
+    title: "Quote Me",
+    image: "/projects/quoteme.png",
+    alt: "Quote Me project",
+    live: "https://quoteme.reinhardtdev.com/",
+    github: "https://github.com/Reinhardt254/Quote-Me",
+    description:
+      "A modern SaaS quote poster studio for turning written lines into social graphics. Style quotes with curated layouts, brand colors, and multiple aspect ratios, then export crisp HD posters ready to share in seconds.",
+    stack: ["NextJS", "Javascript", "Tailwind", "MongoDB", "Mongoose", "NextAuth"],
+  },
+  {
+    title: "DailyKit",
+    image: "/projects/dailykit.png",
+    alt: "DailyKit everyday tools",
+    live: "https://tools.reinhardtdev.com/",
+    github: "https://github.com/Reinhardt254/Qrcode-generator",
+    description:
+      "DailyKit is a private workspace of everyday utilities, from QR codes and link cleaning to image compression, PDF tools, and timezone checks. Each tool opens on its own direct URL, with no file uploads.",
+    stack: ["NextJS"],
+  },
+  {
+    title: "Ecommerce Admin",
+    image: "/projects/shop.png",
+    alt: "Ecommerce admin dashboard",
+    live: "https://shop.reinhardtdev.com/a42ef8e0-93e8-4f74-a100-c63b6dd4a845",
+    github: "https://github.com/Reinhardt254/e-commerce-saas-Admin",
+    description:
+      "An admin dashboard for an ecommerce store, with charts for sales statistics. Built with Next.js, Prisma, and MySQL, it lets an admin create stores, add products and their attributes, and exposes APIs that power the client store.",
+    stack: [
+      "NextJS",
+      "TypeScript",
+      "Tailwind",
+      "Prisma",
+      "MySQL",
+      "Clerk Auth",
+      "Shadcn Ui",
+      "Stripe",
+    ],
+  },
+  {
+    title: "Client Store",
+    image: "/projects/kwote.png",
+    alt: "Kwote client store",
+    live: "https://kwote.reinhardtdev.com/",
+    github: "https://github.com/Reinhardt254/e-commerce-client-store",
+    description:
+      "A client-facing ecommerce store built with Next.js and Prisma on a MySQL database. Shoppers can browse products with detailed attributes, while live APIs from the admin dashboard keep listings, inventory, and store settings updated in real time.",
+    stack: ["NextJS", "TypeScript", "Tailwind", "Shadcn Ui", "Stripe"],
+  },
+  {
+    title: "Realmcheck",
+    image: "/projects/realmcheck.png",
+    alt: "Realmcheck AI essay detector",
+    live: "https://realmcheck.com/",
+    description:
+      "Realmcheck is an AI essay detector that scores a draft and highlights each sentence as human, mixed, or AI. Teachers and students can then humanize or paraphrase the flagged lines without leaving the page.",
+    stack: [
+      "React",
+      "TanStack",
+      "NestJS",
+      "Postgres",
+      "Whoop",
+      "Tailwind",
+      "Shadcn Ui",
+      "AI",
+    ],
+  },
+  {
+    title: "mood.ly",
+    image: "/projects/moodly.jpg",
+    alt: "mood.ly mindfulness app",
+    github: "https://github.com/Reinhardt254/Mindly-app",
+    description:
+      "mood.ly is a daily mindfulness companion built for affirmations, mood check-ins, and streaks. Choose a feeling, follow today's short practice, and keep a gentle record of confidence, gratitude, calm, and self love each day.",
+    stack: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "Postgres",
+      "TanStack",
+      "Zustand",
+    ],
+  },
+];
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="flex h-full min-w-0 flex-col">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
+        <Image
+          alt={project.alt}
+          src={project.image}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+        <div className="absolute top-3 right-3 flex gap-2">
+          {project.live ? (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.alt} in a new tab`}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background shadow-md transition-transform hover:scale-105"
+            >
+              <ExternalLink size={16} />
+            </a>
+          ) : null}
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.alt} on GitHub in a new tab`}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background shadow-md transition-transform hover:scale-105"
+            >
+              <Github size={16} />
+            </a>
+          ) : null}
+        </div>
+      </div>
+      <h2 className="mt-4 text-lg font-semibold text-foreground">
+        {project.title}
+      </h2>
+      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+      <div
+        className={`mt-3 flex flex-wrap gap-2 ${
+          project.title === "Ecommerce Admin" || project.title === "Client Store"
+            ? "max-w-[18.5rem]"
+            : ""
+        }`}
+      >
+        {project.stack.map((item) => (
+          <p
+            key={item}
+            className="rounded-3xl bg-chip px-2 py-1 text-center text-xs font-semibold text-foreground"
+          >
+            {item}
+          </p>
+        ))}
+      </div>
+    </article>
+  );
+}
 
 const Projects = () => {
   return (
-    <main className=" bg-slate-950 h-full flex justify-center items-center py-6 projects-page">
-      <div className=" w-full space-y-2">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-start font-semibold text-gray-300 text-3xl pt-8 pb-3  max-sm:pt-0">
-            My recent work
-          </h1>
+    <main className="bg-background min-h-screen py-10 pt-4 projects-page">
+      <div className="w-full mx-auto space-y-10 pb-12 box-border">
+        <header className="space-y-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              Projects
+            </p>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Recent{" "}
+              <span className="text-blue-600 dark:text-blue-400">
+                projects
+              </span>
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              Web apps, SaaS tools, ecommerce systems, and mobile projects I
+              have designed and built.
+            </p>
+          </div>
+          <div className="w-full content-divider pt-2" />
+        </header>
 
-          <div className="w-full content-divider" />
-        </div>
-        <div className="space-y-4  pt-5 w-full flex flex-col justify-center items-center h-full">
-          <section className="md:px-10 px-2 shadow-sm shadow-blue-200 rounded-md pt-4  w-full sm:w-full box-border">
-            <div className="justify-start h-full w-full sm:w-auto flex pl-5 space-x-3 pb-2 box-border">
-              <div className="">
-                <Link href="https://quoteme.vercel.app">
-                  <ExternalLink
-                    size={24}
-                    color="white"
-                    fill="white"
-                    className=""
-                  />
-                </Link>
-              </div>
-              <div className="">
-                <Link href="https://github.com/Reinhardt254/Quote-Me">
-                  <Github size={24} color="white" fill="white" className="" />
-                </Link>
-              </div>
-            </div>
-            <div className="flex-col md:flex-row flex relative max-sm:justify-center max-sm:items-center w-full">
-              <Image
-                alt="project"
-                src="/projects/quotes.png"
-                width={400}
-                height={200}
-                className="rounded-t-md w-full h-auto md:w-1/2 md:h-auto object-contain"
-              />
-              <p className="pt-2 text-base text-gray-400 md:pl-10 md:w-1/2 px-0 md:px-0 w-full max-sm:pt-5">
-                A quotes web app that implements CRUD functionalities. It has a
-                REST api built by NextJS and the front end is built with NextJs
-                and Tailwind. The web app allows users to read quotes, create
-                their own accounts, delete or update. The authentication was
-                implemented using Next Auth.
-              </p>
-            </div>
-            <div className="w-full">
-              <div className="pb-2 mt-0 ">
-                <div className="flex space-x-3 font-semibold text-sm flex-wrap md:w-2/5 shadow-sm  rounded-b-lg pb-3 px-3">
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3 shadow-2xl shadow-blue-600">
-                    NextJS
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3 shadow-2xl shadow-blue-600">
-                    Javascript
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Tailwind
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    MongoDB
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Mongoose
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    NextAuth
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="md:px-10 px-2 shadow-sm shadow-blue-200 rounded-md pt-4  w-full  sm:w-full">
-            <div className="justify-start h-full w-full sm:w-auto flex pl-5 space-x-3 pb-2">
-              <div className="">
-                <Link href="https://e-commerce-saas-admin.vercel.app/">
-                  <ExternalLink
-                    size={24}
-                    color="white"
-                    fill="white"
-                    className=""
-                  />
-                </Link>
-              </div>
-              <div className="">
-                <Link href="https://github.com/Reinhardt254/e-commerce-saas-Admin">
-                  <Github size={24} color="white" fill="white" className="" />
-                </Link>
-              </div>
-            </div>
-            <div className="flex-col sm:flex-row flex relative max-sm:justify-center max-sm:items-center">
-              <Image
-                alt="project"
-                src="/projects/admin.png"
-                width={400}
-                height={200}
-                className="rounded-t-md w-full h-auto md:w-1/2 md:h-auto object-contain"
-              />
-              <p className="pt-2 text-base text-gray-400 md:pl-10 md:w-1/2 px-0 md:px-0 max-sm:pt-5">
-                An Admin dashboard application for an ecommerce store that
-                implements all admin related tasks complete with a chart to show
-                statistics. The dashboard is built with NextJS and Prisma with a
-                MySQL database. The dashboard allows the admin to create a store
-                or stores and they can add products with their attributes. The
-                dashboard takes it futher by implementing apis for a creation of
-                a client store.
-              </p>
-            </div>
-            <div>
-              <div className="pb-2">
-                <div className="flex space-x-3 font-semibold text-sm flex-wrap md:w-2/5 shadow-xl  rounded-b-lg pb-3 px-3">
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    NextJS
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    TypeScript
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Tailwind
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Prisma
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    MySQL
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Clerk Auth
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Shadcn Ui
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Stripe
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="md:px-10 px-2 shadow-sm shadow-blue-200 rounded-md pt-4  w-full  sm:w-full">
-            <div className="justify-start h-full w-full sm:w-auto flex pl-5 space-x-3 pb-2">
-              <div className="">
-                <Link href="https://e-commerce-client-store.vercel.app/">
-                  <ExternalLink
-                    size={24}
-                    color="white"
-                    fill="white"
-                    className=""
-                  />
-                </Link>
-              </div>
-              <div className="">
-                <Link href="https://github.com/Reinhardt254/e-commerce-client-store">
-                  <Github size={24} color="white" fill="white" className="" />
-                </Link>
-              </div>
-            </div>
-            <div className="flex-col sm:flex-row flex relative max-sm:justify-center max-sm:items-center">
-              <Image
-                alt="project"
-                src="/projects/client.png"
-                width={400}
-                height={200}
-                className="rounded-t-md w-full h-auto md:w-1/2 md:h-auto object-contain"
-              />
-              <p className="pt-2 text-base text-gray-400 md:pl-10 md:w-1/2 px-0 md:px-0 max-sm:pt-5">
-                A client-facing eCommerce store built with Next.js and Prisma,
-                backed by a MySQL database. The store provides a seamless
-                shopping experience, allowing customers to browse products with
-                detailed attributes. It is powered by APIs that connect directly
-                to the admin dashboard, enabling real-time updates on product
-                listings, inventory, and store configurations. Designed for
-                efficiency, the platform ensures a dynamic and user-friendly
-                interface for customers.
-              </p>
-            </div>
-            <div>
-              <div className="pb-2">
-                <div className="flex space-x-3 font-semibold text-sm flex-wrap md:w-2/5 shadow-xl  rounded-b-lg pb-3 px-3">
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    NextJS
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    TypeScript
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Tailwind
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Shadcn Ui
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300 mt-3">
-                    Stripe
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="md:px-10 px-2 shadow-sm shadow-blue-200 rounded-md pt-4  w-full  sm:w-full">
-            <div className="justify-start h-full w-full sm:w-auto flex pl-5 space-x-3 pb-2">
-              <div className="">
-                <Link href="https://g-p-3.vercel.app">
-                  <ExternalLink
-                    size={24}
-                    color="white"
-                    fill="white"
-                    className=""
-                  />
-                </Link>
-              </div>
-              <div className="">
-                <Link href="https://github.com/Reinhardt254/g-p-3">
-                  <Github size={24} color="white" fill="white" className="" />
-                </Link>
-              </div>
-            </div>
-            <div className="flex-col sm:flex-row flex relative max-sm:justify-center max-sm:items-center w-full">
-              <Image
-                alt="project"
-                src="/projects/gpt.png"
-                width={400}
-                height={200}
-                className="rounded-t-md w-full h-auto md:w-1/2 md:h-auto"
-              />
-              <p className="pt-2 text-base text-gray-400 md:pl-10 md:w-1/2 px-0 md:px-0 max-sm:pt-5">
-                A website with eye catching ui built with React and SAAS. The
-                website is inspired with the recent rise of AI technoligies
-                including chatgpt. The website is responsive in all applications
-                with a working navbar in both large and small devices
-              </p>
-            </div>
-            <div>
-              <div className=" mt-3 pb-10">
-                <div className="flex space-x-3 font-semibold text-sm flex-wrap md:w-2/5 shadow-xl rounded-b-lg pb-3 px-3">
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300">
-                    React
-                  </p>
-                  <p className="bg-blue-900 rounded-3xl px-3 py-1 text-center text-gray-300">
-                    SAAS
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <div className="pb-10 pt-5 pl-2">
+        <div className="grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.live ?? project.github ?? project.title}
+              project={project}
+            />
+          ))}
+          <div className="col-span-full pb-2 pt-2">
             <Button link="/contact" text="Convinced? Hire me" />
           </div>
         </div>

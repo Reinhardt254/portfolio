@@ -5,6 +5,9 @@ import { Inter } from "next/font/google";
 import { Teko } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "@/components/footer";
+import Script from "next/script";
+
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t="dark";}if(t==="dark")document.documentElement.classList.add("dark");else document.documentElement.classList.remove("dark");}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 const inter = Inter({ subsets: ["latin"] });
 const headingsFont = Teko({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -41,16 +44,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${headingsFont.className} ${inter.className} `}>
-        <div className="bg-slate-950 min-h-screen flex flex-col justify-between items-center h-full w-full">
-          <div className="z-50 sticky top-0 w-full flex justify-center items-center">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
+        <div className="bg-background text-foreground min-h-screen flex flex-col justify-between items-center h-full w-full">
+          <div className="site-chrome-nav z-50 sticky top-0 w-full flex justify-center items-center bg-background border-b border-border">
             <div className="navbar">
               <Navbar />
             </div>
           </div>
           {children}
-          <div className="footer">
+          <div className="footer site-chrome-footer">
             <Footer />
           </div>
         </div>

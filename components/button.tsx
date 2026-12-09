@@ -16,7 +16,7 @@ const Button: React.FC<componentProps> = ({ link, text }) => {
     <div>
       <Link
         href={link}
-        className="flex justify-start items-center text-lg font-semibol text-blue-500"
+        className="flex justify-start items-center text-lg font-semibol text-link"
       >
         {text}
         <Lottie animationData={animationData} className="h-14 w-10" />

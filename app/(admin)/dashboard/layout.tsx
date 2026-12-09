@@ -1,4 +1,3 @@
-import Errormessage from "@/components/errormessage";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { Toaster } from "react-hot-toast";
@@ -16,20 +15,22 @@ export default async function DashboardLayout({
     redirect("/sign-in");
   }
 
-  // Check if user is the admin by email
-  const adminEmail = "reinhardtlagat@gmail.com"; // Replace with your admin email
+  const adminEmail = "reinhardtlagat@gmail.com";
 
   if (session.user.email !== adminEmail) {
     redirect("/");
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-950">
+    <div
+      data-dashboard-shell
+      className="fixed inset-0 z-[60] flex flex-col lg:flex-row bg-background text-foreground"
+    >
       <DashboardSidebar />
-      <div className="flex-1 flex flex-col ml-64">
-        <main className="flex-1 p-6 overflow-auto bg-slate-900">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <Toaster position="top-right" />
-          {children}
+          <div className="mx-auto w-full max-w-6xl space-y-6">{children}</div>
         </main>
       </div>
     </div>

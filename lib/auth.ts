@@ -4,7 +4,7 @@ import prismadb from "./prismadb";
 
 export const auth = betterAuth({
   database: prismaAdapter(prismadb, {
-    provider: "mongodb",
+    provider: "postgresql",
   }),
   emailAndPassword: {
     enabled: true,

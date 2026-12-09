@@ -48,7 +48,7 @@ const extensions = [
   CodeBlock.configure({
     HTMLAttributes: {
       class:
-        "bg-slate-900 border border-slate-700 rounded-lg p-4 my-4 overflow-x-auto",
+        "bg-muted border border-border rounded-lg p-4 my-4 overflow-x-auto",
     },
   }),
   Image.configure({
@@ -60,7 +60,7 @@ const extensions = [
   Link.configure({
     openOnClick: false,
     HTMLAttributes: {
-      class: "text-blue-500 underline hover:text-blue-600 transition-colors",
+      class: "text-link underline hover:text-blue-600 transition-colors",
     },
   }),
   FloatingMenu,
@@ -92,7 +92,7 @@ export function TiptapEditor({
     immediatelyRender: false,
     editorProps: {
       attributes: {
-        class: `prose prose-md prose-invert max-w-none focus:outline-none min-h-[400px] p-4 bg-slate-800 text-white ${className}`,
+        class: `prose prose-md dark:prose-invert max-w-none focus:outline-none min-h-[400px] p-4 bg-card text-foreground ${className}`,
         placeholder: placeholder,
       },
     },
@@ -145,9 +145,9 @@ export function TiptapEditor({
   }
 
   return (
-    <div className="rounded-md border border-slate-700">
+    <div className="rounded-md border border-border">
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-1 p-2 border-b border-slate-700 bg-slate-800">
+      <div className="flex flex-wrap gap-1 p-2 border-b border-border bg-card">
         {/* Text Formatting */}
         <Button
           type="button"
@@ -174,7 +174,7 @@ export function TiptapEditor({
           <Code className="w-4 h-4" />
         </Button>
 
-        <div className="mx-1 w-px h-6 bg-slate-600" />
+        <div className="mx-1 w-px h-6 bg-border" />
 
         {/* Headings */}
         <Button
@@ -222,7 +222,7 @@ export function TiptapEditor({
           <Heading3 className="w-4 h-4" />
         </Button>
 
-        <div className="mx-1 w-px h-6 bg-slate-600" />
+        <div className="mx-1 w-px h-6 bg-border" />
  
         {/* Lists */}
         <Button
@@ -258,7 +258,7 @@ export function TiptapEditor({
           <Code2 className="w-4 h-4" />
         </Button>
 
-        <div className="mx-1 w-px h-6 bg-slate-600" />
+        <div className="mx-1 w-px h-6 bg-border" />
 
         {/* Media & Links */}
         <Button
@@ -278,7 +278,7 @@ export function TiptapEditor({
           <LinkIcon className="w-4 h-4" />
         </Button>
 
-        <div className="mx-1 w-px h-6 bg-slate-600" />
+        <div className="mx-1 w-px h-6 bg-border" />
 
         {/* Undo/Redo */}
         <Button

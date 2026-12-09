@@ -1,17 +1,9 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog - Portfolio",
+  title: "Blog | Reinhardt Lagat",
   description:
-    "Read our blog for insights, tutorials, and updates on web development, programming, and technology.",
-  keywords: [
-    "blog",
-    "web development",
-    "programming",
-    "tutorials",
-    "technology",
-    "coding",
-  ],
+    "Practical writing on frontend, backend, databases, and building software that holds up in production.",
 };
 
 export default function BlogLayout({

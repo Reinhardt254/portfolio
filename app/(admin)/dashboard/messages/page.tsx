@@ -1,7 +1,6 @@
 import prismadb from "@/lib/prismadb";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import PageHeader from "@/components/dashboard/PageHeader";
 import FormButton from "../components/form";
-import { Trash } from "lucide-react";
 
 export default async function MessagesPage() {
   const messages = await prismadb.message.findMany({
@@ -9,32 +8,38 @@ export default async function MessagesPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-white">Messages</h1>
-        <p className="mt-2 text-gray-300">Manage contact messages</p>
-      </div>
+    <>
+      <PageHeader
+        title="Messages"
+        description={`${messages.length} contact ${
+          messages.length === 1 ? "message" : "messages"
+        }`}
+      />
 
       {messages.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <p className="text-gray-400">No messages available right now</p>
-          </CardContent>
-        </Card>
+        <div className="rounded-lg border border-border bg-card px-4 py-12 text-center">
+          <p className="text-sm text-muted-foreground">No messages yet.</p>
+        </div>
       ) : (
-        <div className="space-y-4">
-          {messages.map((message) => (
-            <Card key={message.id}>
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <CardTitle className="text-lg text-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <ul className="divide-y divide-border">
+            {messages.map((message) => (
+              <li key={message.id} className="px-4 py-4 sm:px-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-foreground">
                       {message.name}
-                    </CardTitle>
-                    <p className="text-sm text-gray-400 mt-1">
-                      {message.email}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <a
+                      href={`mailto:${message.email}`}
+                      className="text-sm text-link hover:underline cursor-pointer"
+                    >
+                      {message.email}
+                    </a>
+                    <time
+                      dateTime={message.createdAt.toISOString()}
+                      className="mt-1 block text-xs text-muted-foreground"
+                    >
                       {message.createdAt.toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",
@@ -42,20 +47,18 @@ export default async function MessagesPage() {
                         hour: "2-digit",
                         minute: "2-digit",
                       })}
-                    </p>
+                    </time>
                   </div>
-                  <FormButton data={message.id} />
+                  <FormButton data={message.id} name={message.name} />
                 </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-300 whitespace-pre-wrap">
+                <p className="mt-3 whitespace-pre-wrap text-sm text-foreground">
                   {message.message}
                 </p>
-              </CardContent>
-            </Card>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
-    </div>
+    </>
   );
 }

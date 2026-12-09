@@ -11,7 +11,7 @@ export function CopyCodeButton() {
 
         const btn = document.createElement("button");
         btn.className =
-          "copy-btn absolute top-2 left-2 p-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded text-gray-300 hover:text-white text-xs cursor-pointer";
+          "copy-btn absolute top-2 left-2 p-1.5 bg-card hover:bg-muted border border-border rounded text-foreground hover:text-foreground text-xs cursor-pointer";
         btn.innerHTML = "Copy";
         btn.onclick = async () => {
           await navigator.clipboard.writeText(code.textContent || "");

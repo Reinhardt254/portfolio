@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Link from "next/link";
 import { CopyCodeButton } from "@/components/blog/CopyCodeButton";
+import { highlightHtmlCodeBlocks } from "@/lib/highlight-code";
 
 function formatDate(dateString: string) {
   const date = new Date(dateString);
@@ -81,8 +82,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
+  const highlightedContent = await highlightHtmlCodeBlocks(blog.content);
+
   const post = {
     ...blog,
+    content: highlightedContent,
     publishedAt: blog.publishedAt?.toISOString() || null,
     createdAt: blog.createdAt.toISOString(),
     updatedAt: blog.updatedAt.toISOString(),
@@ -93,11 +97,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="bg-slate-950 min-h-screen w-full box-border">
+    <div className="bg-background min-h-screen w-full box-border">
       <div className="max-sm:w-[92%] w-[800px] mx-auto px-4 py-12 max-sm:px-0 max-sm:py-7 box-border">
         {/* Back Button */}
         <Link href="/blog">
-          <button className="mb-5 text-white hover:text-blue-400 transition-colors inline-flex items-center gap-2 max-sm:mb-4 cursor-pointer">
+          <button className="mb-5 text-foreground hover:text-link transition-colors inline-flex items-center gap-2 max-sm:mb-4 cursor-pointer">
             <ArrowLeft className="w-4 h-4" />
             Back to Blog List
           </button>
@@ -107,17 +111,17 @@ export default async function BlogPostPage({ params }: PageProps) {
         <article>
           {/* Header */}
           <header className="mb-4 max-sm:mb-4">
-            <h1 className=" text-4xl font-bold text-blue-200 pb-4">
+            <h1 className=" text-4xl font-bold text-accent pb-4">
               {post.title}
             </h1>
 
             <div className="content-divider mb-4" />
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-300 mt-4">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-foreground mt-4">
               {/* Author */}
               <div className="flex items-center gap-2">
-                <div className="flex items-center justify-center w-8 h-8 bg-slate-800 rounded-full border border-slate-700">
-                  <span className="text-blue-400">
+                <div className="flex items-center justify-center w-8 h-8 bg-card rounded-full border border-border">
+                  <span className="text-link">
                     {post.author.name?.charAt(0) || post.author.email.charAt(0)}
                   </span>
                 </div>
@@ -126,10 +130,10 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {/* Date */}
               <div className="flex items-center gap-1">
-                <Calendar className="w-4 h-4 text-blue-300/70" />
+                <Calendar className="w-4 h-4 text-accent-muted" />
                 <time
                   dateTime={post.publishedAt || post.createdAt}
-                  className="text-blue-300/70"
+                  className="text-accent-muted"
                 >
                   {formatDate(post.publishedAt || post.createdAt)}
                 </time>
@@ -137,7 +141,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {/* Category */}
               {post.category && (
-                <span className="text-gray-300">
+                <span className="text-foreground">
                   #{post.category.name.toLowerCase().replace(/\s+/g, "-")}
                 </span>
               )}
@@ -161,16 +165,16 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="mb-8 text-content">
             <CopyCodeButton />
             <div
-              className="prose prose-md prose-invert max-w-none prose-headings:text-white prose-p:text-gray-300 prose-ul:text-gray-300 prose-ol:text-gray-300 prose-li:text-gray-300 prose-a:text-blue-400 prose-strong:text-white prose-code:text-blue-400 prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700 post-content"
+              className="prose prose-md dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-foreground prose-ul:text-foreground prose-ol:text-foreground prose-li:text-foreground prose-a:text-link prose-strong:text-foreground prose-code:text-link prose-pre:bg-muted prose-pre:border prose-pre:border-border post-content"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </div>
 
           {/* Tags */}
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-8 pt-8 border-t border-slate-800">
+            <div className="flex flex-wrap gap-2 mt-8 pt-8 border-t border-border">
               {post.tags.map((tag) => (
-                <span key={tag.id} className="text-gray-300 text-sm">
+                <span key={tag.id} className="text-foreground text-sm">
                   #{tag.name.toLowerCase().replace(/\s+/g, "-")}
                 </span>
               ))}

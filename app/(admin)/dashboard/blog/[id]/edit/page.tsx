@@ -193,7 +193,7 @@ export default function EditBlogPage() {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-link" />
       </div>
     );
   }
@@ -203,7 +203,7 @@ export default function EditBlogPage() {
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
           <h2 className="mb-4 text-2xl font-bold">Access Denied</h2>
-          <p className="text-gray-300">
+          <p className="text-foreground">
             You must be logged in to edit blog posts.
           </p>
         </div>
@@ -215,8 +215,8 @@ export default function EditBlogPage() {
     <div className="max-w-4xl mx-auto">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-white">Edit Blog Post</h1>
-          <p className="mt-2 text-gray-300">Update your blog post</p>
+          <h1 className="text-3xl font-bold text-foreground">Edit Blog Post</h1>
+          <p className="mt-2 text-foreground">Update your blog post</p>
         </div>
         <Button
           variant="outline"
@@ -284,7 +284,7 @@ export default function EditBlogPage() {
               <select
                 id="status"
                 {...form.register("status")}
-                className="mt-1 flex h-9 w-full rounded-md border border-slate-700 bg-slate-800 text-white px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-1 flex h-9 w-full rounded-md border border-border bg-card text-foreground px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -322,9 +322,9 @@ export default function EditBlogPage() {
                 </div>
               </div>
             ) : (
-              <div className="p-8 text-center rounded-lg border-2 border-slate-700 border-dashed">
-                <ImageIcon className="mx-auto mb-4 w-12 h-12 text-gray-400" />
-                <p className="mb-4 text-gray-400">No featured image selected</p>
+              <div className="p-8 text-center rounded-lg border-2 border-border border-dashed">
+                <ImageIcon className="mx-auto mb-4 w-12 h-12 text-muted-foreground" />
+                <p className="mb-4 text-muted-foreground">No featured image selected</p>
               </div>
             )}
             <div className="mt-4">
@@ -363,12 +363,12 @@ export default function EditBlogPage() {
                 />
               </div>
               {showCategoryDropdown && customCategory && (
-                <div className="overflow-y-auto absolute z-10 mt-1 w-full max-h-60 bg-slate-800 rounded-md border border-slate-700 shadow-lg">
+                <div className="overflow-y-auto absolute z-10 mt-1 w-full max-h-60 bg-card rounded-md border border-border shadow-lg">
                   {filteredCategorySuggestions.map((category) => (
                     <button
                       key={category}
                       type="button"
-                      className="px-4 py-2 w-full text-left hover:bg-gray-100"
+                      className="px-4 py-2 w-full text-left hover:bg-muted"
                       onClick={() => handleCategorySelect(category)}
                     >
                       {category}
@@ -412,12 +412,12 @@ export default function EditBlogPage() {
                     onFocus={() => setShowTagDropdown(true)}
                   />
                   {showTagDropdown && tagInput && (
-                    <div className="overflow-y-auto absolute z-10 mt-1 w-full max-h-60 bg-slate-800 rounded-md border border-slate-700 shadow-lg">
+                    <div className="overflow-y-auto absolute z-10 mt-1 w-full max-h-60 bg-card rounded-md border border-border shadow-lg">
                       {filteredTagSuggestions.map((tag) => (
                         <button
                           key={tag}
                           type="button"
-                          className="px-4 py-2 w-full text-left text-white hover:bg-slate-700"
+                          className="px-4 py-2 w-full text-left text-foreground hover:bg-muted"
                           onClick={() => {
                             addTag(tag);
                             setShowTagDropdown(false);
@@ -430,7 +430,7 @@ export default function EditBlogPage() {
                         !filteredTagSuggestions.includes(tagInput) && (
                           <button
                             type="button"
-                            className="px-4 py-2 w-full text-left text-blue-400 hover:bg-slate-700"
+                            className="px-4 py-2 w-full text-left text-link hover:bg-muted"
                             onClick={() => {
                               addTag(tagInput);
                               setShowTagDropdown(false);

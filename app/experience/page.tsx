@@ -1,118 +1,122 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/button";
+import { experiences } from "@/lib/experience";
 
-const Experience = () => {
+export const metadata: Metadata = {
+  title: "Experience | Reinhardt Lagat",
+  description:
+    "Work experience of Reinhardt Lagat across product teams, internal software, and freelance client projects.",
+};
+
+const ExperiencePage = () => {
   return (
-    <main className=" bg-slate-950 h-full flex justify-center items-center py-6">
-      <div className="h-full bg-slate-950 w-full flex justify-center items-center py-3 pb-20 pr-0">
-        <div className="w-full flex flex-col  space-y-5 pl-0">
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-start items-center pb-1 max-sm:pb-4">
-              <h1 className="text-gray-300 font-bold text-3xl text-start">
-                My experience
-              </h1>
-            </div>
-
-           <div className="w-full content-divider" />
-          </div>
-
-          {/* Panda Flowers */}
-          <div>
-            <div className="flex justify-start items-center flex-wrap">
-              <h2 className="text-blue-200 font-semibold md::text-xl pr-2 text-lg">
-                Software Developer
-              </h2>
-              <p className="text-blue-300 ">Panda Flowers, Naivasha-Kenya</p>
-            </div>
-            <p className="text-blue-300 text-xs pt-1">March 2024 - Present</p>
-            <p className="text-gray-400 pt-2">
-              As a software developer at Panda, I am responsible for designing,
-              developing, and maintaining scalable software solutions. Working
-              closely with cross-functional teams, I contribute to the full
-              software development lifecycle, from requirements gathering to
-              deployment and ongoing support. The tools I use includes,
-              Javascript, css with html and php.
+    <main className="bg-background min-h-screen py-10 pt-4">
+      <div className="w-full mx-auto space-y-10 pb-12 box-border">
+        <header className="space-y-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              Experience
             </p>
-          </div>
-          
-          {/* Paid Studies */}
-          <div>
-            <div className="flex justify-start items-center flex-wrap">
-              <h2 className="text-blue-200 font-semibold md::text-xl pr-2 text-lg">
-                Full Stack Developer
-              </h2>
-              <p className="text-blue-300 ">Paid Studies remote</p>
-            </div>
-            <p className="text-blue-300 text-xs pt-1">Sept 2023 - Dec 2023</p>
-            <p className="text-gray-400 pt-2">
-              I worked as a software engineer at Paid Studies in designing and building an
-              online research system. We used recent technoligies which included
-              NextJS, Prisma, MySQL database, Tailwind and much more.
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Work{" "}
+              <span className="text-blue-600 dark:text-blue-400">
+                experience
+              </span>
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              Roles across product teams, internal business software, and client
+              work.
             </p>
           </div>
 
-          {/* Posta Kenya */}
-          <div>
-            <div className="flex justify-start items-center flex-wrap">
-              <h2 className="text-blue-200 font-semibold md:text-xl pr-2 text-lg">
-                {" "}
-                Software Engineer Intern
-              </h2>
-              <p className="text-blue-300 ">Posta Kenya</p>
-            </div>
-            <p className="text-blue-300 text-xs pt-1">April 2023 - Aug 2023</p>
-            <p className="text-gray-400 pt-2">
-              I worked as a software Engineer Intern in a team of developers, I
-              worked with the team in building, maintaining and improving the
-              present posta system.
-            </p>
-          </div>
+          <div className="w-full content-divider pt-2" />
+        </header>
 
-          {/* Rift Valley Training Institute */}
-          <div>
-            <div className="flex justify-start items-center flex-wrap">
-              <h2 className="text-blue-200 font-semibold md:text-xl pr-2 text-lg">
-                {" "}
-                System Engineer Intern
-              </h2>
-              <p className="text-blue-300 ">Rift Valley Training Institute</p>
-            </div>
-            <p className="text-blue-300 text-xs pt-1">April 2022 - Aug 2022</p>
-            <p className="text-gray-400 pt-2">
-              I worked with a team to maintain and improve the student
-              management system at the school. We delved into not only coding
-              but also brainstorming and finding solutions for various problems
-              we had to solve in maintaining the system. We also delved into
-              integrating finger print management system in the school. We used
-              array of tools and technologies including Javascript, Css and
-              HTML, Bootstrap, PHP.
-            </p>
-          </div>
+        <section aria-label="Work history" className="space-y-6">
+          <ol className="relative space-y-6 border-l border-border pl-6">
+            {experiences.map((item) => (
+              <li
+                key={`${item.company}-${item.period}`}
+                className="relative rounded-xl border border-border bg-card p-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className={
+                    item.current
+                      ? "absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-background bg-blue-600 dark:bg-blue-400"
+                      : "absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-background bg-muted-foreground/50"
+                  }
+                />
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h2 className="text-lg font-semibold text-foreground">
+                      {item.role}
+                    </h2>
+                    <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                      {item.company}{" "}
+                      <span className="font-normal text-muted-foreground">
+                        · {item.location}
+                      </span>
+                    </p>
+                  </div>
+                  <p className="text-xs font-medium text-muted-foreground shrink-0">
+                    {item.period}
+                  </p>
+                </div>
 
-          {/* Freelancer Software Engineer */}
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {item.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {item.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border bg-card p-5">
           <div>
-            <div className="flex justify-start items-center flex-wrap">
-              <h2 className="text-blue-200 font-semibold md:text-xl pr-2 text-lg">
-                Freelancer Software Engineer
-              </h2>
-              <p className="text-blue-300 ">Upwork</p>
-            </div>
-            <p className="text-blue-300 text-xs pt-1">April 2023 - present</p>
-            <p className="text-gray-400 pt-2">
-              Developed and designed websites and web apps for clients all over
-              the world using array of technoligies in my know how. My
-              experience as a freelancer has influenced my career as a developer
-              in a special way, building array of projects, beating deadlines,
-              working with clients of all types and at the same time meeting
-              customer expectations.
+            <p className="text-sm font-semibold text-foreground">
+              Want to see what I have built?
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Browse selected projects, or go back to my story and tech stack.
             </p>
           </div>
-          <div className="pt-0">
-            <Button link="/projects" text="let us go to my projects" />
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 cursor-pointer"
+            >
+              View projects
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted cursor-pointer"
+            >
+              Back to about
+            </Link>
           </div>
+        </div>
+
+        <div className="flex justify-start pt-1">
+          <Button link="/projects" text="Check out my projects" />
         </div>
       </div>
     </main>
   );
 };
 
-export default Experience;
+export default ExperiencePage;

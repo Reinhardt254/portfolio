@@ -69,13 +69,13 @@ export function formatBlogStatus(status: string): string {
 export function getStatusColor(status: string): string {
   switch (status) {
     case "draft":
-      return "text-yellow-600 bg-yellow-50";
+      return "text-yellow-700 bg-yellow-50 dark:text-yellow-300 dark:bg-yellow-950";
     case "published":
-      return "text-green-600 bg-green-50";
+      return "text-green-700 bg-green-50 dark:text-green-300 dark:bg-green-950";
     case "archived":
-      return "text-gray-600 bg-gray-50";
+      return "text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-zinc-800";
     default:
-      return "text-gray-600 bg-gray-50";
+      return "text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-zinc-800";
   }
 }
 

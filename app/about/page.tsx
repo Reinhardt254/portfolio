@@ -1,112 +1,167 @@
-import Button from "@/components/button";
-import { languages } from "@/lib/languages";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Briefcase, Code2, MapPin, ArrowUpRight } from "lucide-react";
+import Button from "@/components/button";
+import { languages } from "@/lib/languages";
 
-const About = () => {
-  const data = languages;
+export const metadata: Metadata = {
+  title: "About | Reinhardt Lagat",
+  description:
+    "Background and tech stack of Reinhardt Lagat, a full-stack software engineer based in Kenya.",
+};
 
+const AboutPage = () => {
   return (
-    <main className="bg-slate-950 min-h-screen py-12 pt-2">
-      <div className="w-full mx-auto px-0 space-y-0 max-sm:px-0 box-border">
-        <section className="p-0 py-8 box-border w-full">
-          <div className="flex flex-col gap-1">
-            <h1 className="text-3xl md:text-4xl font-bold text-blue-200 mb-2">
-              My Journey Into Tech
+    <main className="bg-background min-h-screen py-10 pt-4">
+      <div className="w-full mx-auto space-y-12 pb-12 box-border">
+        <header className="space-y-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              About
+            </p>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              My journey into{" "}
+              <span className="text-blue-600 dark:text-blue-400">tech</span>
             </h1>
-            <div className="w-full content-divider" />
-            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400 mt-2">
-              <span className="capitalize tracking-wide text-slate-500">
-                My Story
-              </span>
-              <span className="text-slate-600">::</span>
-              <span className="text-blue-300 font-semibold">
-                Reinhardt Lagat
-              </span>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+              Full-stack software engineer building web applications, backend
+              APIs, and mobile apps from Kenya.
+            </p>
+          </div>
+
+          <div className="w-full content-divider pt-2" />
+        </header>
+
+        <section
+          id="story"
+          className="scroll-mt-24 grid gap-8 lg:grid-cols-[1fr_280px] lg:items-start"
+        >
+          <div className="space-y-4">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
+              How I got into tech
+            </h2>
+            <div className="space-y-4 text-base leading-relaxed text-foreground">
+              <p>
+                My interest in tech started long before I wrote my first line of
+                code. As a kid, I took apart old TVs, stared at rainbow
+                reflections on compact discs, and tried to figure out how things
+                worked inside. That curiosity stayed with me until high school,
+                when I finally got into a computer class.
+              </p>
+              <p>
+                From there I tried everything I could get my hands on: hardware,
+                networking, and software. Somewhere along the way I realized I
+                enjoyed building things most, so I chose software engineering.
+              </p>
+              <p>
+                Today I work across the stack. On the frontend I use React and
+                Next.js, on the backend I work with Node.js, Express, FastAPI,
+                SQL, and MongoDB, and on mobile I build with React Native. That
+                same childhood curiosity still drives my work, just with fewer
+                broken TVs.
+              </p>
             </div>
           </div>
-          <div className="mt-5 space-y-6">
-            <p className="text-gray-300 text-md leading-relaxed">
-              My love for tech started long before I wrote my first line of
-              code. As a kid, I was the one taking apart TVs, staring at the
-              rainbow reflections on compact discs, and wondering how everything
-              worked. That curiosity followed me into high school, where I
-              finally got my hands on a computer class. It felt like opening a
-              door I always knew existed.
+
+          <aside className="rounded-xl border border-border bg-card p-5 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Snapshot
             </p>
-
-            <p className="text-gray-300 text-md leading-relaxed">
-              From there, I explored everything I could—hardware, networking,
-              software, anything that let me understand how systems talk,
-              connect, and come alive. But somewhere along the way, I realized I
-              was most drawn to building things. Creating something out of
-              nothing felt like the closest thing to magic.
-            </p>
-
-            <p className="text-gray-300 text-md leading-relaxed">
-              So I chose software engineering.
-            </p>
-
-            <p className="text-gray-300 text-md leading-relaxed">
-              Today, I work across the stack, from crafting smooth, responsive
-              interfaces with React and Next.js, to designing reliable backend
-              systems with Node.js, Express, FastAPI, SQL, and MongoDB, to
-              building mobile apps with React Native. I love blending creativity
-              with engineering, making things that look good, work well, and
-              feel intuitive.
-            </p>
-
-            <p className="text-gray-300 text-md leading-relaxed">
-              That same childhood curiosity still drives me, just with slightly
-              fewer broken TVs.
-            </p>
-          </div>
-        </section>
-
-        <section className=" p-0 py-8 max-sm:py-0 max-sm:pb-5 box-border w-full">
-          <div className="flex flex-col gap-3 mb-6">
-            <div className="flex flex-col items-start gap-1">
-              <div>
-                <h2 className="text-3xl font-semibold text-blue-200 mb-2">
-                  Tech Stack
-                </h2>
-              </div>
-
-              <div className="w-full content-divider" />
-            </div>
-            <p className="text-sm text-slate-400">
-              A collection of the languages, frameworks, and tools I reach for
-              daily.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 sm:gap-4">
-            {data.map((item) => (
-              <div key={item.name}>
-                <div className="p-0">
-                  <div>
-                    <div>
-                      <Image
-                        alt="language"
-                        src={item.photo}
-                        width={40}
-                        height={40}
-                        className="rounded shadow-blue-300 shadow-2xl"
-                      />
-                    </div>
-                  </div>
+            <dl className="space-y-3 text-sm">
+              <div className="flex items-start gap-3">
+                <Briefcase
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+                  aria-hidden="true"
+                />
+                <div>
+                  <dt className="text-xs text-muted-foreground">Current role</dt>
+                  <dd className="font-medium text-foreground">
+                    Software Developer, Panda Flowers
+                  </dd>
                 </div>
               </div>
-            ))}
-          </div>
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+                  aria-hidden="true"
+                />
+                <div>
+                  <dt className="text-xs text-muted-foreground">Based in</dt>
+                  <dd className="font-medium text-foreground">Kenya</dd>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Code2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+                  aria-hidden="true"
+                />
+                <div>
+                  <dt className="text-xs text-muted-foreground">Primary focus</dt>
+                  <dd className="font-medium text-foreground">
+                    Full-stack web & mobile apps
+                  </dd>
+                </div>
+              </div>
+            </dl>
+            <div className="pt-2 border-t border-border flex flex-col gap-2">
+              <Link
+                href="/experience"
+                className="inline-flex items-center justify-between rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 cursor-pointer"
+              >
+                <span>View experience</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted cursor-pointer"
+              >
+                <span>Get in touch</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
         </section>
 
-        <div className="flex justify-start pb-4">
-          <Button link="/experience" text="Check my experience" />
+        <section id="stack" className="scroll-mt-24 space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
+              Tech{" "}
+              <span className="text-blue-600 dark:text-blue-400">stack</span>
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Languages, frameworks, and databases I work with regularly.
+            </p>
+          </div>
+
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            {languages.map((item) => (
+              <li
+                key={item.name}
+                className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5"
+              >
+                <Image
+                  alt=""
+                  aria-hidden="true"
+                  src={item.photo}
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded object-cover shrink-0"
+                />
+                <span className="truncate text-sm font-medium text-foreground">
+                  {item.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="flex justify-start pt-2">
+          <Button link="/experience" text="See my experience" />
         </div>
       </div>
     </main>
   );
 };
 
-export default About;
+export default AboutPage;

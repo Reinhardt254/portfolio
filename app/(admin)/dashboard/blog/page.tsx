@@ -1,22 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Loader2, Plus, Edit, Trash2, Eye } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
+import {
+  Loader2,
+  Plus,
+  Edit,
+  Trash2,
+  Eye,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { getStatusColor } from "@/lib/utils/blog";
+import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
+import PageHeader from "@/components/dashboard/PageHeader";
+
+const POSTS_PER_PAGE = 8;
+
+type BlogRow = {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt?: string | null;
+  status: string;
+  publishedAt?: string | null;
+  createdAt: string;
+  category?: { name: string } | null;
+};
 
 export default function BlogListPage() {
   const router = useRouter();
-  const { data: session } = authClient.useSession();
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<BlogRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pendingDelete, setPendingDelete] = useState<BlogRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetchBlogs();
@@ -30,19 +55,18 @@ export default function BlogListPage() {
       setBlogs(data.data || []);
     } catch (error) {
       console.error("Error fetching blogs:", error);
-      toast.error("Failed to fetch blogs");
+      toast.error("Could not load posts");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this blog post?")) {
-      return;
-    }
+  const handleDelete = async () => {
+    if (!pendingDelete) return;
 
     try {
-      const response = await fetch(`/api/blogs/${id}`, {
+      setDeleting(true);
+      const response = await fetch(`/api/blogs/${pendingDelete.id}`, {
         method: "DELETE",
       });
 
@@ -50,123 +74,259 @@ export default function BlogListPage() {
         throw new Error("Failed to delete blog");
       }
 
-      toast.success("Blog post deleted successfully");
+      toast.success("Post deleted");
+      setPendingDelete(null);
       fetchBlogs();
     } catch (error) {
       console.error("Error deleting blog:", error);
-      toast.error("Failed to delete blog post");
+      toast.error("Could not delete post");
+    } finally {
+      setDeleting(false);
     }
   };
 
-  const filteredBlogs = blogs.filter(
-    (blog) =>
-      blog.title.toLowerCase().includes(search.toLowerCase()) ||
-      (blog.excerpt &&
-        blog.excerpt.toLowerCase().includes(search.toLowerCase()))
+  const filteredBlogs = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return blogs;
+    return blogs.filter(
+      (blog) =>
+        blog.title.toLowerCase().includes(query) ||
+        (blog.excerpt && blog.excerpt.toLowerCase().includes(query))
+    );
+  }, [blogs, search]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredBlogs.length / POSTS_PER_PAGE)
   );
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  const paginatedBlogs = useMemo(() => {
+    const start = (page - 1) * POSTS_PER_PAGE;
+    return filteredBlogs.slice(start, start + POSTS_PER_PAGE);
+  }, [filteredBlogs, page]);
+
+  const rangeStart =
+    filteredBlogs.length === 0 ? 0 : (page - 1) * POSTS_PER_PAGE + 1;
+  const rangeEnd = Math.min(page * POSTS_PER_PAGE, filteredBlogs.length);
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+      <div className="flex min-h-[40vh] items-center justify-center">
+        <Loader2
+          className="h-6 w-6 animate-spin text-link"
+          aria-label="Loading posts"
+        />
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Blog Posts</h1>
-          <p className="mt-2 text-gray-300">Manage your blog posts</p>
-        </div>
-        <Button onClick={() => router.push("/dashboard/blog/create")}>
-          <Plus className="w-4 h-4 mr-2" />
-          Create New Post
-        </Button>
-      </div>
+    <>
+      <PageHeader
+        title="Blog"
+        description={`${blogs.length} ${blogs.length === 1 ? "post" : "posts"}`}
+        action={{ href: "/dashboard/blog/create", label: "New post" }}
+      />
 
-      <div className="mb-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Input
-          placeholder="Search blogs..."
+          placeholder="Search posts"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          aria-label="Search posts"
           className="max-w-md"
         />
+        <div className="flex items-center justify-between gap-3">
+          {filteredBlogs.length > 0 ? (
+            <p className="text-xs text-muted-foreground">
+              Showing {rangeStart}-{rangeEnd} of {filteredBlogs.length}
+            </p>
+          ) : null}
+          <Button
+            className="sm:hidden cursor-pointer"
+            onClick={() => router.push("/dashboard/blog/create")}
+          >
+            <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+            New post
+          </Button>
+        </div>
       </div>
 
-      <div className="grid gap-4">
-        {filteredBlogs.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center">
-              <p className="text-gray-400">
-                {search
-                  ? "No blogs found matching your search."
-                  : "No blog posts yet. Create your first post!"}
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          filteredBlogs.map((blog) => (
-            <Card key={blog.id}>
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <div className="flex-1">
-                    <CardTitle className="text-xl text-white">
+      {filteredBlogs.length === 0 ? (
+        <div className="rounded-lg border border-border bg-card px-4 py-12 text-center">
+          <p className="text-sm text-muted-foreground">
+            {search
+              ? "No posts match that search."
+              : "No posts yet. Create your first one."}
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="hidden grid-cols-[1fr_auto_auto] gap-4 border-b border-border px-4 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground md:grid">
+            <span>Title</span>
+            <span>Status</span>
+            <span className="text-right">Actions</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {paginatedBlogs.map((blog) => {
+              const displayDate = blog.publishedAt || blog.createdAt;
+              return (
+                <li
+                  key={blog.id}
+                  className="grid gap-3 px-4 py-4 md:grid-cols-[1fr_auto_auto] md:items-center md:gap-4"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
                       {blog.title}
-                    </CardTitle>
-                    <div className="flex items-center gap-2 mt-2">
-                      <Badge className={getStatusColor(blog.status)}>
-                        {blog.status}
-                      </Badge>
-                      {blog.category && (
-                        <Badge variant="outline">{blog.category.name}</Badge>
-                      )}
-                      <span className="text-sm text-gray-400">
-                        {new Date(blog.createdAt).toLocaleDateString()}
-                      </span>
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      {blog.category ? <span>{blog.category.name}</span> : null}
+                      <time dateTime={displayDate}>
+                        {new Date(displayDate).toLocaleDateString()}
+                      </time>
                     </div>
+                    {blog.excerpt ? (
+                      <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
+                        {blog.excerpt}
+                      </p>
+                    ) : null}
                   </div>
-                  <div className="flex gap-2">
-                    {blog.status === "published" && (
+
+                  <Badge className={getStatusColor(blog.status)}>
+                    {blog.status}
+                  </Badge>
+
+                  <div className="flex items-center gap-2 md:justify-end">
+                    {blog.status === "published" ? (
                       <Button
                         variant="outline"
                         size="sm"
+                        className="min-h-11 min-w-11 cursor-pointer"
                         onClick={() =>
                           router.push(`/blog/${blog.slug}/${blog.id}`)
                         }
+                        aria-label={`View ${blog.title}`}
                       >
-                        <Eye className="w-4 h-4" />
+                        <Eye className="h-4 w-4" aria-hidden="true" />
                       </Button>
-                    )}
+                    ) : null}
                     <Button
                       variant="outline"
                       size="sm"
+                      className="min-h-11 min-w-11 cursor-pointer"
                       onClick={() =>
                         router.push(`/dashboard/blog/${blog.id}/edit`)
                       }
+                      aria-label={`Edit ${blog.title}`}
                     >
-                      <Edit className="w-4 h-4" />
+                      <Edit className="h-4 w-4" aria-hidden="true" />
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleDelete(blog.id)}
+                      className="min-h-11 min-w-11 cursor-pointer"
+                      onClick={() => setPendingDelete(blog)}
+                      aria-label={`Delete ${blog.title}`}
                     >
-                      <Trash2 className="w-4 h-4 text-red-500" />
+                      <Trash2
+                        className="h-4 w-4 text-red-500"
+                        aria-hidden="true"
+                      />
                     </Button>
                   </div>
-                </div>
-              </CardHeader>
-              {blog.excerpt && (
-                <CardContent>
-                  <p className="text-gray-300 line-clamp-2">{blog.excerpt}</p>
-                </CardContent>
-              )}
-            </Card>
-          ))
-        )}
-      </div>
-    </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {totalPages > 1 ? (
+            <nav
+              aria-label="Dashboard blog pagination"
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3"
+            >
+              <p className="text-xs text-muted-foreground">
+                Page {page} of {totalPages}
+              </p>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page === 1}
+                  className="min-h-9 cursor-pointer"
+                >
+                  <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
+                  Previous
+                </Button>
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
+                  (pageNumber) => (
+                    <button
+                      key={pageNumber}
+                      type="button"
+                      onClick={() => setPage(pageNumber)}
+                      aria-current={page === pageNumber ? "page" : undefined}
+                      className={cn(
+                        "min-h-9 min-w-9 rounded-md border text-xs font-medium transition-colors cursor-pointer",
+                        page === pageNumber
+                          ? "border-blue-600 bg-blue-600 text-white"
+                          : "border-border text-foreground hover:bg-muted"
+                      )}
+                    >
+                      {pageNumber}
+                    </button>
+                  )
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={page === totalPages}
+                  className="min-h-9 cursor-pointer"
+                >
+                  Next
+                  <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </nav>
+          ) : null}
+        </div>
+      )}
+
+      {!search && blogs.length === 0 ? (
+        <p className="text-center text-sm">
+          <Link
+            href="/dashboard/blog/create"
+            className="text-link hover:underline cursor-pointer"
+          >
+            Create a post
+          </Link>
+        </p>
+      ) : null}
+
+      <ConfirmDeleteDialog
+        open={Boolean(pendingDelete)}
+        onOpenChange={(open) => {
+          if (!open) setPendingDelete(null);
+        }}
+        title="Delete this post?"
+        description={
+          pendingDelete
+            ? `"${pendingDelete.title}" will be removed permanently. This cannot be undone.`
+            : "This post will be removed permanently."
+        }
+        loading={deleting}
+        onConfirm={handleDelete}
+      />
+    </>
   );
 }
