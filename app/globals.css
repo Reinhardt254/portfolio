@@ -3,12 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f4f4f5;
+  --background: #f3f2f2;
   --foreground: #1b1b1b;
   --muted: #e7e7ea;
   --muted-foreground: #5c5c66;
-  --card: #ffffff;
-  --border: #e4e4e7;
+  --card: #f9f9f9;
+  --border: #cbcbce;
   --accent: #1e40af;
   --accent-muted: #1d4ed8;
   --link: #1d4ed8;
