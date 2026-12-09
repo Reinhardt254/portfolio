@@ -1,23 +1,21 @@
-import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { Toaster } from "react-hot-toast";
-import { headers } from "next/headers";
 import DashboardSidebar from "@/components/dashboard/Sidebar";
+import { getCurrentUser } from "@/lib/auth-helpers";
+import { isAdminRole } from "@/lib/roles";
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const user = await getCurrentUser();
 
-  if (!session) {
+  if (!user) {
     redirect("/sign-in");
   }
 
-  const adminEmail = "reinhardtlagat@gmail.com";
-
-  if (session.user.email !== adminEmail) {
+  if (!isAdminRole(user.role)) {
     redirect("/");
   }
 

@@ -12,6 +12,8 @@ import {
   MenuIcon,
   XIcon,
   ExternalLinkIcon,
+  UsersIcon,
+  MessagesSquareIcon,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -35,6 +37,18 @@ const navItems = [
     href: "/dashboard/blog",
     icon: BookOpenIcon,
     match: (pathname: string) => pathname.startsWith("/dashboard/blog"),
+  },
+  {
+    label: "Comments",
+    href: "/dashboard/comments",
+    icon: MessagesSquareIcon,
+    match: (pathname: string) => pathname.startsWith("/dashboard/comments"),
+  },
+  {
+    label: "Users",
+    href: "/dashboard/users",
+    icon: UsersIcon,
+    match: (pathname: string) => pathname.startsWith("/dashboard/users"),
   },
 ];
 

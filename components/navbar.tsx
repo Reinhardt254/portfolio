@@ -12,24 +12,14 @@ import ThemeToggle from "@/components/theme-toggle";
 const Navbar = () => {
   const [toggleDropDown, setToggleDropDown] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [session, setSession] = useState<any>(null);
+  const { data: authSession } = authClient.useSession();
+  const session = authSession?.user
+    ? { ...authSession.session, user: authSession.user }
+    : null;
   const [navOffset, setNavOffset] = useState(72);
   const router = useRouter();
   const pathname = usePathname();
   const barRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const fetchSession = async () => {
-      const { data } = await authClient.getSession();
-      if (data?.session && data?.user) {
-        setSession({ ...data.session, user: data.user });
-      } else {
-        setSession(null);
-      }
-    };
-
-    fetchSession();
-  }, [pathname]);
 
   useEffect(() => {
     setToggleDropDown(false);
@@ -71,7 +61,6 @@ const Navbar = () => {
   const handleSignOut = async () => {
     try {
       await authClient.signOut();
-      setSession(null);
       setUserMenuOpen(false);
       setToggleDropDown(false);
       router.push("/");
@@ -80,8 +69,6 @@ const Navbar = () => {
       console.error("Sign out error:", error);
     }
   };
-
-  const adminEmail = "reinhardtlagat@gmail.com";
 
   const allRoutes = [
     {
@@ -124,7 +111,7 @@ const Navbar = () => {
 
   const routes = allRoutes.filter((route) => {
     if (route.adminOnly) {
-      return session?.user?.email === adminEmail;
+      return (session?.user as { role?: string } | undefined)?.role === "admin";
     }
     return true;
   });

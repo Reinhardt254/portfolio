@@ -7,6 +7,8 @@ import {
   MessageCircle,
   BookOpen,
   FileCheck2,
+  Users,
+  MessagesSquare,
   ArrowRight,
 } from "lucide-react";
 
@@ -15,12 +17,16 @@ async function getDashboardData() {
     messageCount,
     blogCount,
     publishedBlogCount,
+    userCount,
+    pendingCommentCount,
     recentMessages,
     recentBlogs,
   ] = await Promise.all([
     prismadb.message.count(),
     prismadb.blog.count(),
     prismadb.blog.count({ where: { status: "published" } }),
+    prismadb.user.count(),
+    prismadb.blogComment.count({ where: { status: "pending" } }),
     prismadb.message.findMany({
       orderBy: { createdAt: "desc" },
       take: 5,
@@ -36,6 +42,8 @@ async function getDashboardData() {
     messageCount,
     blogCount,
     publishedBlogCount,
+    userCount,
+    pendingCommentCount,
     recentMessages,
     recentBlogs,
   };
@@ -71,13 +79,25 @@ export default async function DashboardPage() {
       href: "/dashboard/blog",
       icon: FileCheck2,
     },
+    {
+      label: "Users",
+      value: stats.userCount,
+      href: "/dashboard/users",
+      icon: Users,
+    },
+    {
+      label: "Pending comments",
+      value: stats.pendingCommentCount,
+      href: "/dashboard/comments",
+      icon: MessagesSquare,
+    },
   ];
 
   return (
     <>
       <PageHeader
         title="Overview"
-        description="Messages and blog posts from the site."
+        description="Messages, posts, comments, and accounts."
         action={{ href: "/dashboard/blog/create", label: "New post" }}
       />
 

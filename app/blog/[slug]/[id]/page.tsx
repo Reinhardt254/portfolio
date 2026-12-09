@@ -4,7 +4,9 @@ import Image from "next/image";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Link from "next/link";
 import { CopyCodeButton } from "@/components/blog/CopyCodeButton";
+import BlogComments from "@/components/blog/BlogComments";
 import { highlightHtmlCodeBlocks } from "@/lib/highlight-code";
+import { Toaster } from "react-hot-toast";
 
 function formatDate(dateString: string) {
   const date = new Date(dateString);
@@ -180,8 +182,11 @@ export default async function BlogPostPage({ params }: PageProps) {
               ))}
             </div>
           )}
+
+          <BlogComments blogId={post.id} />
         </article>
       </div>
+      <Toaster position="top-right" />
     </div>
   );
 }

@@ -31,13 +31,14 @@ export default function SignUpPage() {
         return;
       }
 
-      toast.success("Successfully signed up!");
+      toast.success("Account created");
 
-      // Check if user is admin and redirect accordingly
-      const adminEmail = "reinhardtlagat@gmail.com";
-      const userEmail = data?.user?.email || email;
+      const { data: sessionData } = await authClient.getSession();
+      const role =
+        (sessionData?.user as { role?: string } | undefined)?.role ||
+        (data?.user as { role?: string } | undefined)?.role;
 
-      if (userEmail === adminEmail) {
+      if (role === "admin") {
         router.push("/dashboard");
       } else {
         router.push("/");

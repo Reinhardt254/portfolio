@@ -1,6 +1,5 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -56,17 +55,7 @@ export function ConfirmDeleteDialog({
               void onConfirm();
             }}
           >
-            {loading ? (
-              <>
-                <Loader2
-                  className="mr-2 h-4 w-4 animate-spin"
-                  aria-hidden="true"
-                />
-                Deleting…
-              </>
-            ) : (
-              confirmLabel
-            )}
+            {loading ? "Deleting…" : confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

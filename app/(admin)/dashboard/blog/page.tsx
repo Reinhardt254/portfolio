@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import {
-  Loader2,
   Plus,
   Edit,
   Trash2,
@@ -20,6 +19,7 @@ import { getStatusColor } from "@/lib/utils/blog";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 import PageHeader from "@/components/dashboard/PageHeader";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const POSTS_PER_PAGE = 8;
 
@@ -121,11 +121,31 @@ export default function BlogListPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2
-          className="h-6 w-6 animate-spin text-link"
-          aria-label="Loading posts"
-        />
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-40" />
+          <Skeleton className="h-4 w-28" />
+        </div>
+        <Skeleton className="h-10 w-full max-w-md" />
+        <div className="overflow-hidden rounded-lg border border-border bg-card divide-y divide-border">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="grid gap-3 px-4 py-4 md:grid-cols-[1fr_auto_auto] md:items-center"
+            >
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-3 w-40" />
+              </div>
+              <Skeleton className="h-6 w-20" />
+              <div className="flex gap-2 justify-end">
+                <Skeleton className="h-9 w-9" />
+                <Skeleton className="h-9 w-9" />
+                <Skeleton className="h-9 w-9" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

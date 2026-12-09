@@ -21,12 +21,16 @@ model user {
   email         String   @unique
   emailVerified Boolean  @default(false) @map("email_verified")
   image         String?
+  role          String   @default("user") // 'admin' | 'user'
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
   accounts account[]
   sessions session[]
   blogs    Blog[]
+  comments BlogComment[]
+
+  @@map("user")
 }
 
 model account {
@@ -116,6 +120,7 @@ model Blog {
   category BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   author   user          @relation(fields: [authorId], references: [id], onDelete: Cascade)
   tags     BlogPostTag[]
+  comments BlogComment[]
 
   @@map("blog")
 }
@@ -130,4 +135,21 @@ model BlogPostTag {
 
   @@unique([blogId, tagId])
   @@map("blog_post_tag")
+}
+
+model BlogComment {
+  id        String   @id @default(cuid())
+  content   String
+  status    String   @default("pending") // 'pending' | 'published' | 'rejected'
+  blogId    String   @map("blog_id")
+  authorId  String   @map("author_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  blog   Blog @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  author user @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([blogId, createdAt])
+  @@index([status, createdAt])
+  @@map("blog_comment")
 }
