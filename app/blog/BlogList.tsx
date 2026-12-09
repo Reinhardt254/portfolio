@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,6 @@ interface BlogListProps {
 }
 
 export default function BlogList({ blogs }: BlogListProps) {
-  const router = useRouter();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
@@ -122,55 +121,65 @@ export default function BlogList({ blogs }: BlogListProps) {
               </p>
             </div>
           ) : (
-            paginatedBlogs.map((post, index) => (
-              <div key={post.id}>
-                <article
-                  className="cursor-pointer group"
-                  onClick={() => router.push(`/blog/${post.slug}/${post.id}`)}
-                >
-                  <h2 className="text-2xl font-bold text-link pb-2 group-hover:text-accent-muted transition-colors">
-                    {post.title}
-                  </h2>
+            paginatedBlogs.map((post, index) => {
+              const href = `/blog/${post.slug}/${post.id}`;
 
-                  <div className="content-divider mb-3" />
+              return (
+                <div key={post.id}>
+                  <article className="group">
+                    <h2 className="text-2xl font-bold pb-2">
+                      <Link
+                        href={href}
+                        className="text-link transition-colors hover:text-accent-muted cursor-pointer"
+                      >
+                        {post.title}
+                      </Link>
+                    </h2>
 
-                  <div className="flex items-center gap-4 mb-3 flex-wrap">
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="flex items-center gap-2 flex-wrap">
-                        {post.tags.map((tag) => (
-                          <span
-                            key={tag.id}
-                            className="text-foreground text-sm"
-                          >
-                            #{tag.name.toLowerCase().replace(/\s+/g, "-")}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="content-divider mb-3" />
+
+                    <div className="flex items-center gap-4 mb-3 flex-wrap">
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {post.tags.map((tag) => (
+                            <span
+                              key={tag.id}
+                              className="text-foreground text-sm"
+                            >
+                              #{tag.name.toLowerCase().replace(/\s+/g, "-")}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <time
+                        dateTime={post.createdAt}
+                        className="text-accent-muted text-sm"
+                      >
+                        {formatDate(post.createdAt)}
+                      </time>
+                    </div>
+
+                    {post.excerpt && (
+                      <p className="text-foreground mb-4 leading-relaxed">
+                        {post.excerpt}
+                      </p>
                     )}
-                    <time
-                      dateTime={post.createdAt}
-                      className="text-accent-muted text-sm"
+
+                    <Link
+                      href={href}
+                      className="text-link transition-colors hover:text-accent-muted inline-flex items-center justify-start gap-1 cursor-pointer"
                     >
-                      {formatDate(post.createdAt)}
-                    </time>
-                  </div>
+                      Read more{" "}
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  </article>
 
-                  {post.excerpt && (
-                    <p className="text-foreground mb-4 leading-relaxed">
-                      {post.excerpt}
-                    </p>
+                  {index < paginatedBlogs.length - 1 && (
+                    <div className="mt-8 border-t border-border" />
                   )}
-
-                  <div className="text-link group-hover:text-accent-muted transition-colors inline-flex items-center justify-start gap-1">
-                    Read more <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                </article>
-
-                {index < paginatedBlogs.length - 1 && (
-                  <div className="mt-8 border-t border-border" />
-                )}
-              </div>
-            ))
+                </div>
+              );
+            })
           )}
         </div>
 
